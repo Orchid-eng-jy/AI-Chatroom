@@ -1,0 +1,18 @@
+name: Verify chatroom
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AGENT_PROVIDER: local
+      CHATROOM_TCP_TRACE: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python tools/e2e_agent_check.py
+      - run: python tools/e2e_vip_check.py

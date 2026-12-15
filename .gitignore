@@ -1,0 +1,26 @@
+# Local runtime and generated state
+runtime/
+data/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.agent-check-*/
+.vip-check-*/
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+*.log
+# Original portable distribution inventory
+MANIFEST.sha256
+FILE_ORIGINS.json
+# Course reports contain student identifiers; Markdown docs are published
+docs/*.docx
+.vscode/
+.idea/
+docs/images/login.png
